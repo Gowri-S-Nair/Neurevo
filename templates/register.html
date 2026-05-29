@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neurevo | Sign Up</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --success-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --warning-gradient: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            --light-bg: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            --card-shadow-hover: 0 30px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light-bg);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand i {
+            font-size: 1.6rem;
+        }
+
+        /* Sign Up Page Styling */
+        .signup-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px 40px;
+        }
+
+        .signup-card {
+            background: white;
+            border-radius: 24px;
+            padding: 50px 40px;
+            box-shadow: var(--card-shadow);
+            width: 100%;
+            max-width: 520px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .signup-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--success-gradient);
+            z-index: 2;
+        }
+
+        .signup-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: #2d3748;
+            text-align: center;
+        }
+
+        .signup-subtitle {
+            color: #718096;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .form-label i {
+            color: #667eea;
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background: white;
+        }
+
+        .form-control::placeholder {
+            color: #a0aec0;
+        }
+
+        /* Radio Button Styling for Role Selection */
+        .role-selection {
+            margin-bottom: 25px;
+        }
+
+        .role-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .role-options {
+            display: flex;
+            gap: 20px;
+        }
+
+        .role-option {
+            flex: 1;
+            position: relative;
+        }
+
+        .role-radio {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .role-card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .role-card:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .role-radio:checked + .role-card {
+            border-color: #48bb78;
+            background: #f0fff4;
+            box-shadow: 0 0 0 3px rgba(72, 187, 120, 0.1);
+        }
+
+        .role-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .role-parent .role-icon {
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.1) 0%, rgba(0, 242, 254, 0.1) 100%);
+            color: #4facfe;
+        }
+
+        .role-teacher .role-icon {
+            background: linear-gradient(135deg, rgba(240, 147, 251, 0.1) 0%, rgba(245, 87, 108, 0.1) 100%);
+            color: #f5576c;
+        }
+
+        .role-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .role-description {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            background: var(--success-gradient);
+            border: none;
+            border-radius: 50px;
+            padding: 16px 32px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(67, 233, 123, 0.3);
+            color: white;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(67, 233, 123, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Sign In Link */
+        .signin-link-container {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .signin-text {
+            color: #718096;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .signin-btn {
+            background: transparent;
+            border: 2px solid #667eea;
+            border-radius: 50px;
+            padding: 14px 32px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            color: #667eea;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .signin-btn:hover {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Error Messages */
+        .error-message {
+            background: #fed7d7;
+            border: 1px solid #fc8181;
+            color: #c53030;
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .success-message {
+            background: #c6f6d5;
+            border: 1px solid #9ae6b4;
+            color: #22543d;
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: white;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .footer-text {
+            color: #718096;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        /* Floating Background Elements */
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            filter: blur(40px);
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--primary-gradient);
+            top: 10%;
+            right: 10%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            background: var(--secondary-gradient);
+            bottom: 20%;
+            left: 10%;
+            animation: float 25s infinite ease-in-out reverse;
+        }
+
+        .shape-3 {
+            width: 150px;
+            height: 150px;
+            background: var(--accent-gradient);
+            top: 50%;
+            right: 20%;
+            animation: float 30s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(180deg);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .signup-card {
+                padding: 40px 30px;
+                margin: 20px;
+            }
+            
+            .signup-title {
+                font-size: 1.8rem;
+            }
+            
+            .signup-subtitle {
+                font-size: 1rem;
+            }
+            
+            .role-options {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .signup-card {
+                padding: 30px 20px;
+            }
+            
+            .signup-title {
+                font-size: 1.6rem;
+            }
+            
+            .form-control {
+                padding: 12px 16px;
+            }
+            
+            .submit-btn {
+                padding: 14px 28px;
+                font-size: 1rem;
+            }
+            
+            .signin-btn {
+                padding: 12px 28px;
+            }
+            
+            .role-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Floating Background Shapes -->
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <i class="fas fa-brain"></i> Neurevo
+            </a>
+            
+            <!-- Navigation Buttons -->
+            <div class="ms-auto d-flex align-items-center">
+                <!-- Sign In Button -->
+                <a href="{% url 'login_page' %}" class="signin-btn" style="padding: 10px 28px; font-size: 0.95rem;">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sign Up Form Section -->
+    <div class="signup-container">
+        <div class="signup-card animate-on-scroll animate__animated animate__fadeInUp">
+            <h1 class="signup-title">Create Account</h1>
+            <p class="signup-subtitle">Join Neurevo to access AI-powered behavioral screening</p>
+            
+            {% if messages %}
+                {% for message in messages %}
+                    {% if message.tags == 'error' %}
+                        <div class="error-message">
+                            <i class="fas fa-exclamation-circle me-2"></i>{{ message }}
+                        </div>
+                    {% elif message.tags == 'success' %}
+                        <div class="success-message">
+                            <i class="fas fa-check-circle me-2"></i>{{ message }}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+            
+            <form method="POST" action="{% url 'signup' %}">
+                {% csrf_token %}
+                
+                <!-- Username Field -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-user"></i>
+                        Username
+                    </label>
+                    <input 
+                        type="text" 
+                        class="form-control" 
+                        name="username" 
+                        placeholder="Choose a username" 
+                        required
+                        value="{{ form_data.username|default:'' }}"
+                    >
+                </div>
+                
+                <!-- Email Field -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-envelope"></i>
+                        Email Address
+                    </label>
+                    <input 
+                        type="email" 
+                        class="form-control" 
+                        name="email" 
+                        placeholder="Enter your email" 
+                        required
+                        value="{{ form_data.email|default:'' }}"
+                    >
+                </div>
+                
+                <!-- Password Field -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-lock"></i>
+                        Password
+                    </label>
+                    <input 
+                        type="password" 
+                        class="form-control" 
+                        name="password" 
+                        placeholder="Create a strong password" 
+                        required
+                    >
+                    <small class="text-muted mt-2 d-block">
+                        <i class="fas fa-info-circle"></i> Password must be at least 8 characters long
+                    </small>
+                </div>
+                
+                <!-- Confirm Password Field -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-lock"></i>
+                        Confirm Password
+                    </label>
+                    <input 
+                        type="password" 
+                        class="form-control" 
+                        name="confirm_password" 
+                        placeholder="Confirm your password" 
+                        required
+                    >
+                </div>
+                
+                <!-- Role Selection -->
+                <div class="role-selection">
+                    <div class="role-label">
+                        <i class="fas fa-user-tag"></i>
+                        Select Your Role
+                    </div>
+                    <div class="role-options">
+                        <!-- Parent Option -->
+                        <div class="role-option">
+                            <input 
+                                type="radio" 
+                                id="role_parent" 
+                                name="role" 
+                                value="parent" 
+                                class="role-radio" 
+                                required
+                                {% if form_data.role == 'parent' %}checked{% endif %}
+                            >
+                            <label for="role_parent" class="role-card role-parent">
+                                <div class="role-icon">
+                                    <i class="fas fa-user-friends"></i>
+                                </div>
+                                <div class="role-name">Parent</div>
+                                <div class="role-description">For monitoring child's progress</div>
+                            </label>
+                        </div>
+                        
+                        <!-- Teacher Option -->
+                        <div class="role-option">
+                            <input 
+                                type="radio" 
+                                id="role_teacher" 
+                                name="role" 
+                                value="teacher" 
+                                class="role-radio"
+                                {% if form_data.role == 'teacher' %}checked{% endif %}
+                            >
+                            <label for="role_teacher" class="role-card role-teacher">
+                                <div class="role-icon">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                </div>
+                                <div class="role-name">Teacher</div>
+                                <div class="role-description">For student assessment</div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Terms and Conditions -->
+                <div class="form-group">
+                    <div class="form-check">
+                        <input 
+                            class="form-check-input" 
+                            type="checkbox" 
+                            id="terms" 
+                            name="terms" 
+                            required
+                            {% if form_data.terms %}checked{% endif %}
+                        >
+                        <label class="form-check-label" for="terms" style="color: #718096; font-size: 0.95rem;">
+                            I agree to the <a href="#" style="color: #667eea;">Terms of Service</a> and <a href="#" style="color: #667eea;">Privacy Policy</a>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+            </form>
+            
+            <!-- Sign In Link -->
+            <div class="signin-link-container">
+                <p class="signin-text">Already have an account?</p>
+                <a href="{% url 'login_page' %}" class="signin-btn">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="container">
+            <p class="footer-text">
+                <i class="fas fa-shield-alt me-2"></i>
+                All screenings are confidential and comply with privacy regulations. 
+                Results should be interpreted by qualified professionals.
+            </p>
+            <p class="footer-text mt-3">
+                Neurevo AI Screening System © 2025 | Empowering Early Intervention
+            </p>
+        </div>
+    </div>
+
+    <!-- Bootstrap & Custom Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Animate on scroll functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.animate-on-scroll');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            animatedElements.forEach(element => {
+                observer.observe(element);
+            });
+
+            // Form validation
+            const form = document.querySelector('form');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    const username = document.querySelector('input[name="username"]');
+                    const email = document.querySelector('input[name="email"]');
+                    const password = document.querySelector('input[name="password"]');
+                    const confirmPassword = document.querySelector('input[name="confirm_password"]');
+                    const role = document.querySelector('input[name="role"]:checked');
+                    const terms = document.querySelector('input[name="terms"]');
+                    
+                    // Basic validation
+                    if (!username.value.trim()) {
+                        e.preventDefault();
+                        alert('Please enter a username');
+                        username.focus();
+                        return false;
+                    }
+                    
+                    if (!email.value.trim()) {
+                        e.preventDefault();
+                        alert('Please enter your email');
+                        email.focus();
+                        return false;
+                    }
+                    
+                    // Email validation
+                    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailPattern.test(email.value)) {
+                        e.preventDefault();
+                        alert('Please enter a valid email address');
+                        email.focus();
+                        return false;
+                    }
+                    
+                    if (!password.value) {
+                        e.preventDefault();
+                        alert('Please enter a password');
+                        password.focus();
+                        return false;
+                    }
+                    
+                    if (password.value.length < 8) {
+                        e.preventDefault();
+                        alert('Password must be at least 8 characters long');
+                        password.focus();
+                        return false;
+                    }
+                    
+                    if (!confirmPassword.value) {
+                        e.preventDefault();
+                        alert('Please confirm your password');
+                        confirmPassword.focus();
+                        return false;
+                    }
+                    
+                    if (password.value !== confirmPassword.value) {
+                        e.preventDefault();
+                        alert('Passwords do not match');
+                        confirmPassword.focus();
+                        return false;
+                    }
+                    
+                    if (!role) {
+                        e.preventDefault();
+                        alert('Please select a role (Parent or Teacher)');
+                        return false;
+                    }
+                    
+                    if (!terms.checked) {
+                        e.preventDefault();
+                        alert('Please accept the Terms of Service and Privacy Policy');
+                        return false;
+                    }
+                    
+                    // Show loading state
+                    const submitBtn = document.querySelector('.submit-btn');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+                    submitBtn.disabled = true;
+                    
+                    // Form will submit normally, this is just for visual feedback
+                });
+            }
+            
+            // Password strength indicator (optional enhancement)
+            const passwordInput = document.querySelector('input[name="password"]');
+            if (passwordInput) {
+                passwordInput.addEventListener('input', function() {
+                    const password = this.value;
+                    const strengthIndicator = document.querySelector('.text-muted');
+                    
+                    if (password.length === 0) {
+                        strengthIndicator.innerHTML = '<i class="fas fa-info-circle"></i> Password must be at least 8 characters long';
+                        strengthIndicator.style.color = '#718096';
+                    } else if (password.length < 8) {
+                        strengthIndicator.innerHTML = '<i class="fas fa-exclamation-circle"></i> Weak - Password too short';
+                        strengthIndicator.style.color = '#f56565';
+                    } else if (password.length < 12) {
+                        strengthIndicator.innerHTML = '<i class="fas fa-check-circle"></i> Good - Keep going!';
+                        strengthIndicator.style.color = '#48bb78';
+                    } else {
+                        strengthIndicator.innerHTML = '<i class="fas fa-check-double"></i> Strong - Excellent password!';
+                        strengthIndicator.style.color = '#38a169';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

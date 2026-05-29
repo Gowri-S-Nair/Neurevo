@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neurevo | Dyslexia Screening</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            --card-shadow-hover: 0 30px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .test-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .test-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 30px;
+            border-top: 6px solid #4facfe;
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #2d3748;
+            text-align: center;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .consent-checkbox {
+            margin: 20px 0;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            border: none;
+            border-radius: 50px;
+            padding: 14px 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .test-display-card {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e0;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .sentence-display {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #2d3748;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #4facfe;
+        }
+
+        .timer-display {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #4a5568;
+            margin: 20px 0;
+        }
+
+        .timer-warning {
+            color: #f56565 !important;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        .text-input {
+            font-size: 1.1rem;
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .results-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+            display: none;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .score-normal { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .score-mild { background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); }
+        .score-moderate { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .score-high { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+
+        .severity-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin: 10px 0;
+        }
+
+        .badge-normal { background: #c6f6d5; color: #22543d; }
+        .badge-mild { background: #fed7d7; color: #742a2a; }
+        .badge-moderate { background: #feebc8; color: #744210; }
+        .badge-high { background: #fed7d7; color: #742a2a; }
+
+        .error-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .error-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .error-list li:last-child {
+            border-bottom: none;
+        }
+
+        .error-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        .dashboard-btn {
+            background: var(--warning-gradient);
+            border: none;
+            border-radius: 50px;
+            padding: 10px 28px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(246, 211, 101, 0.3);
+            color: #2d3748;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-right: 15px;
+        }
+
+        .dashboard-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(246, 211, 101, 0.4);
+            color: #2d3748;
+        }
+
+        .icon-spelling { background: #f56565; }
+        .icon-phonetic { background: #ed8936; }
+        .icon-reversal { background: #ecc94b; }
+        .icon-spacing { background: #48bb78; }
+        .icon-word-order { background: #9f7aea; }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid #e2e8f0;
+            border-top: 4px solid #4facfe;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .alert {
+            border-radius: 12px;
+            border: none;
+            padding: 16px 20px;
+        }
+
+        .text-comparison {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .text-comparison p {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .text-label {
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .test-container {
+                margin: 20px auto;
+                padding: 0 15px;
+            }
+            
+            .test-card {
+                padding: 25px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .sentence-display {
+                font-size: 1.2rem;
+                padding: 15px;
+            }
+            
+            .timer-display {
+                font-size: 2rem;
+            }
+            
+            .score-circle {
+                width: 120px;
+                height: 120px;
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <i class="fas fa-brain"></i> Neurevo
+            </a>
+
+            <a class="dashboard-btn" href="{% url 'home' %}">
+                <i class="fas fa-tachometer"></i> Home
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Test Container -->
+    <div class="test-container">
+        <!-- Form Card -->
+        <div class="test-card" id="formCard">
+            <h2 class="section-title">Dyslexia Screening Test</h2>
+            <p class="text-center text-muted mb-4">Please fill in the details to start the test</p>
+            
+            <form id="dyslexiaForm">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="name" class="form-label">Child's Name *</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="age" class="form-label">Age (6-12 years) *</label>
+                        <input type="number" class="form-control" id="age" name="age" min="6" max="12" required>
+                    </div>
+                </div>
+                
+                <div class="consent-checkbox">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="consent" name="consent" required>
+                        <label class="form-check-label" for="consent">
+                            I confirm that I have obtained appropriate consent for this screening test.
+                            The results should be interpreted by qualified professionals.
+                        </label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="startTestBtn">
+                    <i class="fas fa-play-circle me-2"></i> Start Test
+                </button>
+            </form>
+        </div>
+
+        <!-- Test Display Card (Initially Hidden) -->
+        <div class="test-card" id="testDisplayCard" style="display: none;">
+            <h2 class="section-title">Type the Sentence Below</h2>
+            
+            <div class="test-display-card">
+                <div class="sentence-display" id="sentenceDisplay">
+                    <!-- Sentence will be loaded here -->
+                </div>
+                
+                <div class="timer-display" id="timerDisplay">40</div>
+                <p class="text-muted">Seconds remaining</p>
+            </div>
+            
+            <div class="mb-4">
+                <label for="userInput" class="form-label">Type the sentence exactly as shown above:</label>
+                <textarea class="form-control text-input" id="userInput" rows="4" 
+                          placeholder="Start typing here..." required></textarea>
+            </div>
+            
+            <div class="d-grid">
+                <button class="btn btn-primary" id="submitTestBtn" disabled>
+                    <i class="fas fa-paper-plane me-2"></i> Submit Test
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Card (Initially Hidden) -->
+        <div class="results-card" id="resultsCard">
+            <h2 class="section-title">Test Results</h2>
+            
+            <div id="resultsContent">
+                <!-- Results will be loaded here -->
+            </div>
+            
+            <div class="text-center mt-4">
+                <button class="btn btn-outline-primary me-2" onclick="window.location.href='{% url 'dyslexia_test' %}'">
+                    <i class="fas fa-redo me-2"></i> New Test
+                </button>
+                <button class="btn btn-primary" onclick="window.location.href='{% url 'home' %}'">
+                    <i class="fas fa-home me-2"></i> Return Home
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Bootstrap & jQuery -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            let testTimer;
+            let timeLeft = 40;
+            let originalSentence = '';
+            let startTime;
+            let userName = '';
+            let userAge = 0;
+            
+            // Handle form submission
+            $('#dyslexiaForm').on('submit', function(e) {
+                e.preventDefault();
+                
+                userName = $('#name').val().trim();
+                userAge = parseInt($('#age').val());
+                
+                if (!userName || !userAge) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+                
+                if (userAge < 6 || userAge > 12) {
+                    alert('Age must be between 6 and 12 years');
+                    return;
+                }
+                
+                if (!$('#consent').is(':checked')) {
+                    alert('Please provide consent to continue');
+                    return;
+                }
+                
+                startTest();
+            });
+            
+            function startTest() {
+                $('#loadingOverlay').show();
+                
+                // Get sentence from backend
+                $.ajax({
+                    url: '{% url "start_dyslexia_test" %}',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        name: userName,
+                        age: userAge
+                    }),
+                    headers: {
+                        'X-CSRFToken': getCookie('csrftoken')
+                    },
+                    success: function(response) {
+                        $('#loadingOverlay').hide();
+                        
+                        if (response.success) {
+                            originalSentence = response.sentence;
+                            $('#sentenceDisplay').text(originalSentence);
+                            
+                            // Show test display
+                            $('#formCard').hide();
+                            $('#testDisplayCard').show();
+                            
+                            // Start timer
+                            startTime = new Date();
+                            startTimer();
+                            
+                            // Focus on input
+                            $('#userInput').focus();
+                        } else {
+                            alert('Error: ' + response.error);
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        $('#loadingOverlay').hide();
+                        console.error('Error:', error);
+                        alert('Error connecting to server. Please check console for details and try again.');
+                    }
+                });
+            }
+            
+            function startTimer() {
+                timeLeft = 40;
+                updateTimerDisplay();
+                
+                testTimer = setInterval(function() {
+                    timeLeft--;
+                    updateTimerDisplay();
+                    
+                    if (timeLeft <= 10) {
+                        $('#timerDisplay').addClass('timer-warning');
+                    }
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(testTimer);
+                        submitTest();
+                    }
+                }, 1000);
+            }
+            
+            function updateTimerDisplay() {
+                $('#timerDisplay').text(timeLeft);
+            }
+            
+            // Enable submit button when user starts typing
+            $('#userInput').on('input', function() {
+                if ($(this).val().trim().length > 0) {
+                    $('#submitTestBtn').prop('disabled', false);
+                } else {
+                    $('#submitTestBtn').prop('disabled', true);
+                }
+            });
+            
+            // Handle test submission
+            $('#submitTestBtn').on('click', function() {
+                submitTest();
+            });
+            
+            function submitTest() {
+                clearInterval(testTimer);
+                
+                const userText = $('#userInput').val().trim();
+                const endTime = new Date();
+                const timeTaken = (endTime - startTime) / 1000; // Convert to seconds
+                
+                if (!userText) {
+                    alert('Please type the sentence before submitting');
+                    return;
+                }
+                
+                $('#loadingOverlay').show();
+                
+                // Send results to backend
+                $.ajax({
+                    url: '{% url "process_dyslexia_test" %}',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        name: userName,
+                        age: userAge,
+                        original_text: originalSentence,
+                        user_text: userText,
+                        time_taken: timeTaken
+                    }),
+                    headers: {
+                        'X-CSRFToken': getCookie('csrftoken')
+                    },
+                    success: function(response) {
+                        $('#loadingOverlay').hide();
+                        
+                        if (response.success) {
+                            console.log('Results received:', response.results);
+                            displayResults(response.results);
+                        } else {
+                            alert('Error: ' + response.error);
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        $('#loadingOverlay').hide();
+                        console.error('Error:', error);
+                        alert('Error processing results. Please check console for details and try again.');
+                    }
+                });
+            }
+            
+            function displayResults(results) {
+                console.log('Displaying results:', results);
+                
+                $('#testDisplayCard').hide();
+                $('#resultsCard').show();
+                
+                // Safely extract data with defaults
+                const error_counts = results.error_counts || 
+                                   (results.error_analysis && results.error_analysis.error_counts) || {
+                    spelling_error: 0,
+                    phonetic_confusion: 0,
+                    letter_reversal: 0,
+                    word_order_error: 0,
+                    spacing_error: 0
+                };
+                
+                const scores = results.scores || { 
+                    irregularity_score: 0, 
+                    time_penalty: 0, 
+                    base_score: 0 
+                };
+                
+                const severity = results.severity || 'Normal';
+                const severityLower = severity.toLowerCase();
+                const score = scores.irregularity_score ? scores.irregularity_score.toFixed(1) : '0.0';
+                
+                // Calculate total errors safely
+                const total_errors = (error_counts.spelling_error || 0) + 
+                                   (error_counts.phonetic_confusion || 0) + 
+                                   (error_counts.letter_reversal || 0) + 
+                                   (error_counts.word_order_error || 0) + 
+                                   (error_counts.spacing_error || 0);
+                
+                // Build results HTML
+                let resultsHTML = `
+                    <div class="text-center mb-4">
+                        <div class="score-circle score-${severityLower}">
+                            ${score}
+                        </div>
+                        <h3 class="mb-2">${severity} Level</h3>
+                        <span class="severity-badge badge-${severityLower}">
+                            ${severity}
+                        </span>
+                        <p class="text-muted mt-3">Irregularity Score: ${score}/100</p>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        ${results.recommendation || 'No recommendation available.'}
+                    </div>
+                    
+                    <!-- Text Comparison -->
+                    <div class="text-comparison">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <span class="text-label">Original Text:</span>
+                                <p>${results.original_text || originalSentence || 'Not available'}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <span class="text-label">Your Text:</span>
+                                <p>${results.user_text || 'Not available'}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-user me-2"></i>Test Details</h5>
+                                    <p><strong>Name:</strong> ${results.name || userName || 'Unknown'}</p>
+                                    <p><strong>Age:</strong> ${results.age || userAge || 0} years</p>
+                                    <p><strong>Time Taken:</strong> ${results.time_taken ? results.time_taken.toFixed(1) : '0.0'} seconds</p>
+                                    <p><strong>Writing Speed:</strong> ${results.writing_speed_wpm ? results.writing_speed_wpm.toFixed(1) : '0.0'} WPM</p>
+                                    <p><strong>Total Words:</strong> ${results.total_words || 0}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-chart-bar me-2"></i>Error Analysis</h5>
+                                    <p><strong>Total Errors:</strong> ${total_errors}</p>
+                                    <p><strong>Spelling Errors:</strong> ${error_counts.spelling_error || 0}</p>
+                                    <p><strong>Phonetic Confusions:</strong> ${error_counts.phonetic_confusion || 0}</p>
+                                    <p><strong>Letter Reversals:</strong> ${error_counts.letter_reversal || 0}</p>
+                                    <p><strong>Word Order Errors:</strong> ${error_counts.word_order_error || 0}</p>
+                                    <p><strong>Spacing Errors:</strong> ${error_counts.spacing_error || 0}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // Add detailed errors if available
+                const spelling_errors = (results.error_analysis && results.error_analysis.spelling_errors) || 
+                                      (results.errors && Array.isArray(results.errors)) || 
+                                      [];
+
+                const word_order_errors = (results.error_analysis && results.error_analysis.word_order_errors) || [];
+                const spacing_errors = (results.error_analysis && results.error_analysis.spacing_errors) ? [] : [];
+
+                let detailedErrors = [];
+
+                // Add spelling/phonetic/reversal entries (existing classification)
+                spelling_errors.forEach(error => {
+                    detailedErrors.push({
+                        type: error.type || 'spelling_error',
+                        word: error.word || 'Unknown',
+                        suggestion: error.suggestion || ''
+                    });
+                });
+
+                // Add word order errors
+                word_order_errors.forEach(err => {
+                    if (err.type === 'word_swap') {
+                        detailedErrors.push({
+                            type: 'word_order',
+                            word: `${err.found} (expected ${err.expected})`,
+                            suggestion: ''
+                        });
+                    } else {
+                        detailedErrors.push({
+                            type: 'word_order',
+                            word: `${err.found_word || ''}`,
+                            suggestion: `Expected at position ${err.expected_at + 1}, got ${err.actual_at + 1}`
+                        });
+                    }
+                });
+
+                // Add spacing error details if exists
+                if (results.error_analysis && results.error_analysis.spacing_errors) {
+                    const se = results.error_analysis.spacing_errors;
+                    if (se.double_spaces > 0) {
+                        detailedErrors.push({
+                            type: 'spacing_error',
+                            word: 'Double spaces',
+                            suggestion: `Found ${se.double_spaces} occurrence(s)`
+                        });
+                    }
+                    if (se.missing_spaces > 0) {
+                        detailedErrors.push({
+                            type: 'spacing_error',
+                            word: 'Missing spaces',
+                            suggestion: `Found ${se.missing_spaces} occurrence(s)`
+                        });
+                    }
+                }
+
+                if (detailedErrors.length > 0) {
+                    resultsHTML += `
+                        <div class="card mt-3">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="fas fa-exclamation-triangle me-2"></i>Detailed Error Analysis</h5>
+                                <ul class="error-list">
+                    `;
+                    
+                    detailedErrors.forEach(error => {
+                        let iconClass = '';
+                        const errorType = (error.type || 'spelling_error').toLowerCase();
+                        const word = error.word || 'Unknown';
+                        const suggestion = error.suggestion || '';
+
+                        switch(errorType) {
+                            case 'spelling_error':
+                                iconClass = 'icon-spelling';
+                                break;
+                            case 'phonetic_confusion':
+                                iconClass = 'icon-phonetic';
+                                break;
+                            case 'letter_reversal':
+                                iconClass = 'icon-reversal';
+                                break;
+                            case 'spacing_error':
+                                iconClass = 'icon-spacing';
+                                break;
+                            case 'word_order':
+                                iconClass = 'icon-word-order';
+                                break;
+                            default:
+                                iconClass = 'icon-spelling';
+                        }
+
+                        resultsHTML += `
+                            <li>
+                                <div class="error-icon ${iconClass}">
+                                    <i class="fas fa-exclamation"></i>
+                                </div>
+                                <div>
+                                    <strong>${word}</strong> - ${errorType.replace('_', ' ')}
+                                    ${suggestion ? `<br><small>${suggestion}</small>` : ''}
+                                </div>
+                            </li>
+                        `;
+                    });
+                    
+                    resultsHTML += `
+                                </ul>
+                            </div>
+                        </div>
+                    `;
+                } else if (total_errors > 0) {
+                    // Show message if there are errors but no detailed breakdown
+                    resultsHTML += `
+                        <div class="card mt-3">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="fas fa-info-circle me-2"></i>Error Summary</h5>
+                                <p class="text-muted">${total_errors} error(s) detected in the text, but detailed breakdown is not available.</p>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                // Add score breakdown if available
+                if (scores.base_score > 0 || scores.time_penalty > 0) {
+                    resultsHTML += `
+                        <div class="card mt-3">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="fas fa-calculator me-2"></i>Score Breakdown</h5>
+                                <p><strong>Base Score:</strong> ${scores.base_score ? scores.base_score.toFixed(1) : '0.0'}</p>
+                                <p><strong>Time Penalty:</strong> ${scores.time_penalty ? scores.time_penalty.toFixed(1) : '0.0'}</p>
+                                <p><strong>Final Score:</strong> ${score}</p>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                $('#resultsContent').html(resultsHTML);
+                
+                // Scroll to results
+                $('html, body').animate({
+                    scrollTop: $('#resultsCard').offset().top - 50
+                }, 500);
+            }
+            
+            // CSRF token helper
+            function getCookie(name) {
+                let cookieValue = null;
+                if (document.cookie && document.cookie !== '') {
+                    const cookies = document.cookie.split(';');
+                    for (let i = 0; i < cookies.length; i++) {
+                        const cookie = cookies[i].trim();
+                        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                            break;
+                        }
+                    }
+                }
+                return cookieValue;
+            }
+            
+            // Add keyboard shortcuts
+            $(document).keydown(function(e) {
+                // Ctrl+Enter to submit form
+                if (e.ctrlKey && e.key === 'Enter') {
+                    if ($('#formCard').is(':visible')) {
+                        $('#dyslexiaForm').submit();
+                    } else if ($('#testDisplayCard').is(':visible') && !$('#submitTestBtn').prop('disabled')) {
+                        submitTest();
+                    }
+                }
+                
+                // Escape to go back
+                if (e.key === 'Escape') {
+                    if ($('#testDisplayCard').is(':visible')) {
+                        if (confirm('Are you sure you want to cancel the test?')) {
+                            clearInterval(testTimer);
+                            $('#testDisplayCard').hide();
+                            $('#formCard').show();
+                        }
+                    } else if ($('#resultsCard').is(':visible')) {
+                        window.location.href = '{% url "dyslexia_test" %}';
+                    }
+                }
+            });
+            
+            // Auto-save draft every 10 seconds during test
+            let draftInterval;
+            $('#userInput').on('focus', function() {
+                draftInterval = setInterval(function() {
+                    const text = $('#userInput').val();
+                    if (text.trim().length > 0) {
+                        try {
+                            localStorage.setItem('dyslexia_test_draft', text);
+                            console.log('Draft auto-saved');
+                        } catch (e) {
+                            console.warn('Could not save draft:', e);
+                        }
+                    }
+                }, 10000);
+            });
+            
+            $('#userInput').on('blur', function() {
+                if (draftInterval) {
+                    clearInterval(draftInterval);
+                }
+            });
+            
+            // Load draft on page load if exists
+            try {
+                const draft = localStorage.getItem('dyslexia_test_draft');
+                if (draft && $('#testDisplayCard').is(':visible')) {
+                    $('#userInput').val(draft);
+                    if (draft.trim().length > 0) {
+                        $('#submitTestBtn').prop('disabled', false);
+                    }
+                }
+            } catch (e) {
+                console.warn('Could not load draft:', e);
+            }
+            
+            // Clear draft when test is submitted
+            $('#submitTestBtn').on('click', function() {
+                try {
+                    localStorage.removeItem('dyslexia_test_draft');
+                } catch (e) {
+                    console.warn('Could not clear draft:', e);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

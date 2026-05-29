@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
+    <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 20px; border-radius: 10px 10px 0 0; text-align: center;">
+        <h1 style="color: white; margin: 0;">⚠️ Neurevo Autism Alert</h1>
+    </div>
+    
+    <div style="background: #f8f9fa; padding: 25px; border-radius: 0 0 10px 10px; border: 1px solid #e0e0e0;">
+        <h2 style="color: #2c3e50; margin-top: 0;">Important Screening Result Notification</h2>
+        
+        <p>Dear {{ user_role|title }} <strong>{{ username }}</strong>,</p>
+        
+        <div style="background: #ffe6e6; border-left: 4px solid #e74c3c; padding: 15px; margin: 20px 0; border-radius: 4px;">
+            <h3 style="color: #c0392b; margin-top: 0;">🚨 IMPORTANT: Autism Screening Result</h3>
+            <p style="margin-bottom: 5px;"><strong>Child Name:</strong> {{ record.name }}</p>
+            <p style="margin-bottom: 5px;"><strong>Age:</strong> {{ record.age }}</p>
+            <p style="margin-bottom: 5px;"><strong>Gender:</strong> {{ record.gender }}</p>
+            <p style="margin-bottom: 5px;"><strong>Screening Result:</strong> <span style="color: #e74c3c; font-weight: bold;">{{ record.severity }}</span></p>
+            <p style="margin-bottom: 5px;"><strong>Screening Date:</strong> {{ record.date|date:"F j, Y, g:i a" }}</p>
+        </div>
+        
+        <h3 style="color: #2c3e50;">📊 Behavioral Scores:</h3>
+        <ul>
+            <li>A1 Score (Social Interaction): {{ record.a1_score }}/10</li>
+            <li>A2 Score (Communication): {{ record.a2_score }}/10</li>
+            <li>A3 Score (Repetitive Behaviors): {{ record.a3_score }}/10</li>
+        </ul>
+        
+        <h3 style="color: #2c3e50;">📋 Recommended Actions:</h3>
+        <ol>
+            <li><strong>Professional Assessment:</strong> Schedule evaluation with developmental pediatrician or psychologist</li>
+            <li><strong>Early Intervention:</strong> Explore available early intervention programs</li>
+            <li><strong>Speech Therapy:</strong> Consider speech and language assessment</li>
+            <li><strong>Occupational Therapy:</strong> Evaluate sensory processing and motor skills</li>
+            <li><strong>Educational Planning:</strong> Discuss with school for Individualized Education Program (IEP)</li>
+        </ol>
+        
+        <div style="background: #e8f4fd; border: 1px solid #b3d7ff; padding: 15px; border-radius: 5px; margin: 20px 0;">
+            <p style="margin: 0;"><strong>Note:</strong> This screening indicates elevated likelihood. Formal diagnosis requires comprehensive evaluation by specialists.</p>
+        </div>
+        
+        <div style="text-align: center; margin: 30px 0;">
+            <a href="{{ dashboard_url }}" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 12px 30px; text-decoration: none; border-radius: 25px; font-weight: bold; display: inline-block;">
+                View Complete Report
+            </a>
+        </div>
+        
+        <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;">
+        
+        <p style="font-size: 0.9em; color: #7f8c8d;">
+            <strong>Confidentiality Notice:</strong> This email contains sensitive screening results.
+        </p>
+    </div>
+</body>
+</html>

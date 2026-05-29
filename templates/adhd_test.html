@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADHD Screening | Neurevo</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            --card-shadow-hover: 0 30px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Main Container */
+        .main-container {
+            padding: 80px 20px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Test Card */
+        .test-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 30px;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .test-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 2.2rem;
+            color: #2d3748;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .test-subtitle {
+            color: #718096;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        /* Form Styling */
+        .form-section {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-control {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px 20px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .consent-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 12px;
+        }
+
+        .consent-check input {
+            margin-top: 4px;
+        }
+
+        .consent-text {
+            color: #4a5568;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: var(--primary-gradient);
+            border: none;
+            border-radius: 50px;
+            padding: 16px 40px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            padding: 16px 40px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #4a5568;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-secondary:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        /* Camera Section */
+        .camera-section {
+            display: none;
+            text-align: center;
+        }
+
+        .camera-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+
+        #videoElement {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            background: #000;
+        }
+
+        .camera-overlay {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+        }
+
+        .timer-display {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+        }
+
+        .frame-counter {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 8px 20px;
+            border-radius: 50px;
+        }
+
+        /* Metrics Display */
+        .metrics-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .metric-value {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #667eea;
+            margin: 10px 0;
+        }
+
+        .metric-label {
+            color: #718096;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin: 40px 0;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-gradient);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        /* Results Section */
+        .results-section {
+            display: none;
+            text-align: center;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 30px;
+        }
+
+        .result-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 3rem;
+            color: #667eea;
+        }
+
+        .result-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 2rem;
+            color: #2d3748;
+            margin-bottom: 20px;
+        }
+
+        .result-score {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 20px 0;
+        }
+
+        .result-message {
+            color: #718096;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .risk-badge {
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin: 10px 0 30px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .risk-high {
+            background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+            color: white;
+        }
+
+        .risk-moderate {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            color: white;
+        }
+
+        .risk-low {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            border-radius: 16px;
+            padding: 30px;
+            margin: 30px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .result-detail {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .result-detail:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: #4a5568;
+            font-weight: 600;
+        }
+
+        .detail-value {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: #2d3748;
+            font-size: 1.2rem;
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 16px 24px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border: none;
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, rgba(245, 87, 108, 0.1) 0%, rgba(240, 147, 251, 0.1) 100%);
+            color: #f5576c;
+            border-left: 4px solid #f5576c;
+        }
+
+        .alert-info {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            color: #667eea;
+            border-left: 4px solid #667eea;
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, rgba(67, 233, 123, 0.1) 0%, rgba(56, 249, 215, 0.1) 100%);
+            color: #43e97b;
+            border-left: 4px solid #43e97b;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(102, 126, 234, 0.3);
+            border-radius: 50%;
+            border-top-color: #667eea;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 60px 15px 20px;
+            }
+            
+            .test-card {
+                padding: 25px;
+            }
+            
+            .test-title {
+                font-size: 1.8rem;
+            }
+            
+            .camera-overlay {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+            
+            .metrics-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .result-detail {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <i class="fas fa-brain"></i> Neurevo
+            </a>
+            <div class="d-flex">
+                <a href="{% url 'home' %}" class="btn btn-outline-primary">
+                    <i class="fas fa-arrow-left me-2"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Form Section -->
+        <div id="formSection" class="test-card">
+            <h1 class="test-title">ADHD Screening Test</h1>
+            <p class="test-subtitle">
+                This test uses AI to analyze attention patterns, gaze stability, and blink rates.
+                Please ensure good lighting and sit facing the camera for 30 seconds.
+            </p>
+            
+            <div class="form-section">
+                <!-- Alert Messages -->
+                <div id="formAlert" class="alert" style="display: none;"></div>
+                
+                <!-- User Form -->
+                <div class="mb-4">
+                    <label class="form-label" for="name">Child's Name</label>
+                    <input type="text" id="name" class="form-control" placeholder="Enter child's name" required>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="form-label" for="age">Child's Age</label>
+                    <input type="number" id="age" class="form-control" placeholder="Enter age (6-12 years)" min="6" max="12" required>
+                </div>
+                
+                <div class="consent-check">
+                    <input type="checkbox" id="consent" class="form-check-input" style="width: 20px; height: 20px;">
+                    <label for="consent" class="consent-text">
+                        I confirm that I am the parent or legal guardian of the child named above.
+                        I consent to participate in this ADHD screening test and understand that 
+                        this is not a diagnostic tool but an AI-powered screening system. 
+                        All data will be processed securely and used only for screening purposes.
+                    </label>
+                </div>
+                
+                <button id="startTestBtn" class="btn btn-primary">
+                    <i class="fas fa-play-circle me-2"></i> Start Screening Test
+                </button>
+                
+                <a href="{% url 'home' %}" class="btn btn-secondary mt-3">
+                    <i class="fas fa-arrow-left me-2"></i> Back to Home
+                </a>
+            </div>
+        </div>
+
+        <!-- Camera Section -->
+        <div id="cameraSection" class="test-card camera-section">
+            <h2 class="test-title">ADHD Screening in Progress</h2>
+            <p class="test-subtitle">
+                Please look directly at the camera for 30 seconds. The AI is analyzing your attention patterns.
+            </p>
+            
+            <!-- Camera Container -->
+            <div class="camera-container">
+                <div class="camera-overlay">
+                    <div class="timer-display">
+                        <i class="fas fa-clock me-2"></i>
+                        <span id="timer">00:30</span>
+                    </div>
+                    <div class="frame-counter">
+                        <i class="fas fa-video me-2"></i>
+                        Frame: <span id="frameCount">0</span>
+                    </div>
+                </div>
+                <video id="videoElement" autoplay playsinline></video>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <div class="progress-text">
+                    <span>Test Started</span>
+                    <span id="progressPercentage">0%</span>
+                </div>
+            </div>
+            
+            <!-- Live Metrics -->
+            <div class="metrics-container" id="metricsContainer">
+                <div class="metric-card">
+                    <div class="metric-value" id="attentionScore">--</div>
+                    <div class="metric-label">Attention Score</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="blinkRate">--</div>
+                    <div class="metric-label">Blink Rate (per min)</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="gazeInstability">--</div>
+                    <div class="metric-label">Gaze Instability</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="frameCounter">0</div>
+                    <div class="metric-label">Frames Processed</div>
+                </div>
+            </div>
+            
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="text-center" style="display: none;">
+                <div class="spinner mb-3"></div>
+                <p>Processing final results...</p>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="results-section">
+            <div class="result-card">
+                <!-- Result Icon -->
+                <div class="result-icon">
+                    <i class="fas fa-clipboard-check"></i>
+                </div>
+                
+                <!-- Main Result -->
+                <h2 class="result-title">Screening Complete</h2>
+                
+                <!-- Attention Score -->
+                <div class="result-score" id="finalScore">--</div>
+                <div class="metric-label">Average Attention Score</div>
+                
+                <!-- Result Badge -->
+                <div id="resultBadge" class="risk-badge" style="display: none;"></div>
+                
+                <!-- Result Message -->
+                <p class="result-message" id="resultMessage"></p>
+                
+                <!-- Recommendations -->
+                <div id="recommendationAlert" class="alert" style="display: none;">
+                    <i class="fas fa-lightbulb me-2"></i>
+                    <strong>Recommendation:</strong> <span id="recommendation"></span>
+                </div>
+                
+                <!-- Detailed Results Box -->
+                <div class="result-box">
+                    <h4 class="mb-4"><i class="fas fa-chart-bar me-2"></i>Detailed Metrics</h4>
+                    
+                    <div class="result-detail">
+                        <span class="detail-label">Average Blink Rate:</span>
+                        <span class="detail-value" id="finalBlinkRate">--</span>
+                    </div>
+                    
+                    <div class="result-detail">
+                        <span class="detail-label">Gaze Instability:</span>
+                        <span class="detail-value" id="finalGazeInstability">--</span>
+                    </div>
+                    
+                    <div class="result-detail">
+                        <span class="detail-label">Total Frames Analyzed:</span>
+                        <span class="detail-value" id="totalFrames">--</span>
+                    </div>
+                    
+                    <div class="result-detail">
+                        <span class="detail-label">Test Duration:</span>
+                        <span class="detail-value" id="testDuration">--</span>
+                    </div>
+                    
+                    <div class="result-detail">
+                        <span class="detail-label">Test Date:</span>
+                        <span class="detail-value" id="testDate">--</span>
+                    </div>
+                </div>
+                
+                <!-- Important Note -->
+                <div class="alert alert-info mt-4">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Important:</strong> This screening is not a medical diagnosis. 
+                    Please consult with a qualified healthcare professional for a comprehensive evaluation.
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="d-flex gap-3 mt-4">
+                    <button id="newTestBtn" class="btn btn-primary flex-fill">
+                        <i class="fas fa-redo me-2"></i> Start New Test
+                    </button>
+                    
+                    <a href="{% url 'home' %}" class="btn btn-secondary flex-fill">
+                        <i class="fas fa-home me-2"></i> Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap & Custom Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // DOM Elements
+        const formSection = document.getElementById('formSection');
+        const cameraSection = document.getElementById('cameraSection');
+        const resultsSection = document.getElementById('resultsSection');
+        const startTestBtn = document.getElementById('startTestBtn');
+        const formAlert = document.getElementById('formAlert');
+        
+        // Camera Elements
+        const videoElement = document.getElementById('videoElement');
+        const timerElement = document.getElementById('timer');
+        const frameCountElement = document.getElementById('frameCount');
+        const progressFill = document.getElementById('progressFill');
+        const progressPercentage = document.getElementById('progressPercentage');
+        
+        // Metrics Elements
+        const attentionScoreElement = document.getElementById('attentionScore');
+        const blinkRateElement = document.getElementById('blinkRate');
+        const gazeInstabilityElement = document.getElementById('gazeInstability');
+        const frameCounterElement = document.getElementById('frameCounter');
+        
+        // Results Elements
+        const finalScoreElement = document.getElementById('finalScore');
+        const resultBadgeElement = document.getElementById('resultBadge');
+        const resultMessageElement = document.getElementById('resultMessage');
+        const recommendationElement = document.getElementById('recommendation');
+        const recommendationAlert = document.getElementById('recommendationAlert');
+        const finalBlinkRateElement = document.getElementById('finalBlinkRate');
+        const finalGazeInstabilityElement = document.getElementById('finalGazeInstability');
+        const totalFramesElement = document.getElementById('totalFrames');
+        const testDurationElement = document.getElementById('testDuration');
+        const testDateElement = document.getElementById('testDate');
+        
+        // Test Variables
+        let mediaStream = null;
+        let testInterval = null;
+        let frameProcessingInterval = null;
+        let testDuration = 30; // 30 seconds
+        let timeRemaining = testDuration;
+        let frameCount = 0;
+
+        // Show alert function
+        function showAlert(type, message) {
+            formAlert.className = `alert alert-${type}`;
+            formAlert.innerHTML = `<i class="fas fa-${type === 'danger' ? 'exclamation-triangle' : 'info-circle'} me-2"></i>${message}`;
+            formAlert.style.display = 'block';
+        }
+
+        // Hide alert function
+        function hideAlert() {
+            formAlert.style.display = 'none';
+        }
+
+        // Start camera
+        async function startCamera() {
+            try {
+                mediaStream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        width: { ideal: 640 },
+                        height: { ideal: 480 },
+                        facingMode: 'user'
+                    },
+                    audio: false
+                });
+                videoElement.srcObject = mediaStream;
+                return true;
+            } catch (error) {
+                console.error('Error accessing camera:', error);
+                showAlert('danger', 'Could not access camera. Please check permissions and try again.');
+                return false;
+            }
+        }
+
+        // Stop camera
+        function stopCamera() {
+            if (mediaStream) {
+                mediaStream.getTracks().forEach(track => track.stop());
+                videoElement.srcObject = null;
+            }
+        }
+
+        // Start test timer
+        function startTimer() {
+            timerElement.textContent = formatTime(timeRemaining);
+            
+            const timer = setInterval(() => {
+                timeRemaining--;
+                timerElement.textContent = formatTime(timeRemaining);
+                
+                // Update progress
+                const progress = ((testDuration - timeRemaining) / testDuration) * 100;
+                progressFill.style.width = `${progress}%`;
+                progressPercentage.textContent = `${Math.round(progress)}%`;
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(timer);
+                    completeTest();
+                }
+            }, 1000);
+            
+            return timer;
+        }
+
+        // Format time as MM:SS
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // Capture frame and send to backend
+        function captureFrame() {
+            if (!mediaStream || timeRemaining <= 0) return;
+            
+            const canvas = document.createElement('canvas');
+            canvas.width = videoElement.videoWidth;
+            canvas.height = videoElement.videoHeight;
+            const context = canvas.getContext('2d');
+            
+            context.drawImage(videoElement, 0, 0, canvas.width, canvas.height);
+            
+            // Convert to base64
+            const imageData = canvas.toDataURL('image/jpeg', 0.8);
+            
+            // Send to backend
+            fetch('/process_adhd_frame/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                
+                credentials: 'include',   // ⭐ REQUIRED
+
+                body: JSON.stringify({ frame: imageData })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    frameCount++;
+                    frameCountElement.textContent = frameCount;
+                    frameCounterElement.textContent = frameCount;
+                    
+                    // Update metrics display
+                    const metrics = data.metrics;
+                    attentionScoreElement.textContent = metrics.attention_score;
+                    blinkRateElement.textContent = metrics.blink_rate;
+                    gazeInstabilityElement.textContent = metrics.gaze_instability;
+                } else {
+                    console.warn('Frame processing failed:', data.error);
+                }
+            })
+            .catch(error => {
+                console.error('Error sending frame:', error);
+            });
+        }
+
+        // Complete test and get results
+        async function completeTest() {
+            // Stop frame processing
+            if (frameProcessingInterval) {
+                clearInterval(frameProcessingInterval);
+                frameProcessingInterval = null;
+            }
+            
+            // Stop timer
+            if (testInterval) {
+                clearInterval(testInterval);
+                testInterval = null;
+            }
+            
+            // Show loading spinner
+            document.getElementById('loadingSpinner').style.display = 'block';
+            
+            // Get final results
+            try {
+                const response = await fetch('/get_adhd_results/', {
+                    method: 'GET',
+                    headers: {
+                        'X-CSRFToken': getCookie('csrftoken')
+                    },
+                    credentials: 'include'   // ⭐ REQUIRED
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayResults(data.result);
+                } else {
+                    throw new Error(data.error || 'Failed to get results');
+                }
+            } catch (error) {
+                showAlert('danger', `Error getting results: ${error.message}`);
+                // Fallback to showing form again
+                cameraSection.style.display = 'none';
+                formSection.style.display = 'block';
+            } finally {
+                // Hide loading spinner
+                document.getElementById('loadingSpinner').style.display = 'none';
+                // Stop camera
+                stopCamera();
+            }
+        }
+
+        // Display results
+        function displayResults(result) {
+            // Hide camera section, show results
+            cameraSection.style.display = 'none';
+            resultsSection.style.display = 'block';
+            
+            // Update result elements
+            finalScoreElement.textContent = result.average_attention.toFixed(1);
+            finalBlinkRateElement.textContent = result.average_blink_rate.toFixed(1);
+            finalGazeInstabilityElement.textContent = result.average_gaze_instability.toFixed(3);
+            totalFramesElement.textContent = result.total_frames;
+            testDurationElement.textContent = result.test_duration;
+            testDateElement.textContent = result.test_date || new Date().toLocaleDateString();
+            
+            // Set result message and badge
+            if (result.has_adhd) {
+                resultMessageElement.textContent = result.result_text;
+                resultBadgeElement.className = result.risk_level === 'High' ? 
+                    'risk-badge risk-high' : 'risk-badge risk-moderate';
+                resultBadgeElement.textContent = result.risk_level === 'High' ? 
+                    'High Risk - ADHD Indicators Detected' : 'Moderate Risk - ADHD Indicators Detected';
+                resultBadgeElement.style.display = 'block';
+                
+                // Set recommendation alert
+                recommendationAlert.className = 'alert alert-danger';
+                recommendationElement.textContent = result.recommendation;
+                recommendationAlert.style.display = 'block';
+            } else {
+                resultMessageElement.textContent = result.result_text;
+                resultBadgeElement.className = 'risk-badge risk-low';
+                resultBadgeElement.textContent = 'Low Risk - No Significant Indicators';
+                resultBadgeElement.style.display = 'block';
+                
+                // Set recommendation alert
+                recommendationAlert.className = 'alert alert-success';
+                recommendationElement.textContent = result.recommendation;
+                recommendationAlert.style.display = 'block';
+            }
+        }
+
+        // Start test button handler
+        startTestBtn.addEventListener('click', async () => {
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const age = document.getElementById('age').value.trim();
+            const consent = document.getElementById('consent').checked;
+            
+            // Validate form
+            if (!name) {
+                showAlert('danger', 'Please enter the child\'s name');
+                return;
+            }
+            
+            if (!age || age < 6 || age > 12) {
+                showAlert('danger', 'Please enter a valid age between 6 and 12');
+                return;
+            }
+            
+            if (!consent) {
+                showAlert('danger', 'Please provide consent to proceed with the test');
+                return;
+            }
+            
+            // Hide alert
+            hideAlert();
+            
+            // Disable button and show loading
+            startTestBtn.disabled = true;
+            startTestBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Starting...';
+            
+            try {
+                // Start test on backend
+                const response = await fetch('/start_adhd_test/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken')
+                    },
+                    credentials: 'include',   // ⭐ REQUIRED
+                    body: JSON.stringify({ name, age, consent })
+                    
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Start camera
+                    const cameraStarted = await startCamera();
+                    
+                    if (cameraStarted) {
+                        // Hide form, show camera
+                        formSection.style.display = 'none';
+                        cameraSection.style.display = 'block';
+                        
+                        // Reset test variables
+                        timeRemaining = data.test_duration || 30;
+                        frameCount = 0;
+                        
+                        // Reset metrics display
+                        attentionScoreElement.textContent = '--';
+                        blinkRateElement.textContent = '--';
+                        gazeInstabilityElement.textContent = '--';
+                        frameCounterElement.textContent = '0';
+                        frameCountElement.textContent = '0';
+                        
+                        // Start timer
+                        testInterval = startTimer();
+                        
+                        // Start frame processing (every 100ms = 10fps)
+                        frameProcessingInterval = setInterval(captureFrame, 100);
+                    }
+                } else {
+                    throw new Error(data.error || 'Failed to start test');
+                }
+            } catch (error) {
+                showAlert('danger', `Error starting test: ${error.message}`);
+            } finally {
+                // Reset button
+                startTestBtn.disabled = false;
+                startTestBtn.innerHTML = '<i class="fas fa-play-circle me-2"></i> Start Screening Test';
+            }
+        });
+
+        // New test button handler
+        document.getElementById('newTestBtn').addEventListener('click', () => {
+            // Reset test on backend
+            fetch('/reset_adhd_test/', {
+                method: 'GET',
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken')
+                }
+            });
+            
+            // Reset variables
+            timeRemaining = testDuration;
+            frameCount = 0;
+            
+            // Reset UI elements
+            progressFill.style.width = '0%';
+            progressPercentage.textContent = '0%';
+            frameCountElement.textContent = '0';
+            timerElement.textContent = formatTime(testDuration);
+            attentionScoreElement.textContent = '--';
+            blinkRateElement.textContent = '--';
+            gazeInstabilityElement.textContent = '--';
+            frameCounterElement.textContent = '0';
+            
+            // Hide recommendation alert
+            recommendationAlert.style.display = 'none';
+            resultBadgeElement.style.display = 'none';
+            
+            // Show form, hide results
+            resultsSection.style.display = 'none';
+            formSection.style.display = 'block';
+            
+            // Clear form
+            document.getElementById('name').value = '';
+            document.getElementById('age').value = '';
+            document.getElementById('consent').checked = false;
+            
+            // Clear any alerts
+            hideAlert();
+        });
+
+        // Get CSRF token
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        // Handle page unload
+        window.addEventListener('beforeunload', () => {
+            stopCamera();
+            if (testInterval) clearInterval(testInterval);
+            if (frameProcessingInterval) clearInterval(frameProcessingInterval);
+            
+            // Reset test on backend
+            fetch('/reset_adhd_test/', {
+                method: 'GET',
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken')
+                }
+            });
+        });
+    </script>
+</body>
+</html>

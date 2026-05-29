@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neurevo | AI Behavioral Screening</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --success-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --warning-gradient: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            --light-bg: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            --card-shadow-hover: 0 30px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light-bg);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand i {
+            font-size: 1.6rem;
+        }
+
+        /* Dashboard Button */
+        .dashboard-btn {
+            background: var(--warning-gradient);
+            border: none;
+            border-radius: 50px;
+            padding: 10px 28px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(246, 211, 101, 0.3);
+            color: #2d3748;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-right: 15px;
+        }
+
+        .dashboard-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(246, 211, 101, 0.4);
+            color: #2d3748;
+        }
+
+        /* Reports Button */
+        .reports-btn {
+            background: var(--success-gradient);
+            border: none;
+            border-radius: 50px;
+            padding: 10px 28px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(67, 233, 123, 0.3);
+            color: white;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-right: 15px;
+        }
+
+        .reports-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(67, 233, 123, 0.4);
+            color: white;
+        }
+
+        /* Sign In Button */
+        .signin-btn {
+            background: var(--primary-gradient);
+            border: none;
+            border-radius: 50px;
+            padding: 10px 28px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            color: white;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .signin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 80px 0 40px;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #718096;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        .hero-highlight {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        /* Cards Container */
+        .cards-container {
+            padding: 40px 0 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            color: #2d3748;
+        }
+
+        /* Card Styling */
+        .neuro-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .neuro-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            z-index: 2;
+        }
+
+        .neuro-card.adhd::before {
+            background: var(--primary-gradient);
+        }
+
+        .neuro-card.autism::before {
+            background: var(--secondary-gradient);
+        }
+
+        .neuro-card.dyslexia::before {
+            background: var(--accent-gradient);
+        }
+
+        .neuro-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        .card-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 2.8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .neuro-card.adhd .card-icon {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            color: #667eea;
+        }
+
+        .neuro-card.autism .card-icon {
+            background: linear-gradient(135deg, rgba(240, 147, 251, 0.1) 0%, rgba(245, 87, 108, 0.1) 100%);
+            color: #f5576c;
+        }
+
+        .neuro-card.dyslexia .card-icon {
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.1) 0%, rgba(0, 242, 254, 0.1) 100%);
+            color: #4facfe;
+        }
+
+        .card-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #2d3748;
+        }
+
+        .card-description {
+            color: #718096;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            font-size: 1.05rem;
+        }
+
+        .card-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+
+        .card-features li {
+            padding: 8px 0;
+            color: #4a5568;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-features li i {
+            color: #48bb78;
+            font-size: 0.9rem;
+        }
+
+        .card-btn {
+            background: transparent;
+            border: 2px solid;
+            border-radius: 50px;
+            padding: 14px 32px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .neuro-card.adhd .card-btn {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .neuro-card.autism .card-btn {
+            border-color: #f5576c;
+            color: #f5576c;
+        }
+
+        .neuro-card.dyslexia .card-btn {
+            border-color: #4facfe;
+            color: #4facfe;
+        }
+
+        .neuro-card.adhd .card-btn:hover {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-3px);
+        }
+
+        .neuro-card.autism .card-btn:hover {
+            background: var(--secondary-gradient);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-3px);
+        }
+
+        .neuro-card.dyslexia .card-btn:hover {
+            background: var(--accent-gradient);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-3px);
+        }
+
+        /* Messages Styling */
+.messages-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.alert {
+    border-radius: 12px;
+    border: none;
+    padding: 14px 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.alert-success {
+    background: linear-gradient(135deg, rgba(67, 233, 123, 0.1) 0%, rgba(56, 249, 215, 0.1) 100%);
+    border: 1px solid rgba(67, 233, 123, 0.2);
+    color: #22543d;
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, rgba(245, 87, 108, 0.1) 0%, rgba(240, 147, 251, 0.1) 100%);
+    border: 1px solid rgba(245, 87, 108, 0.2);
+    color: #742a2a;
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, rgba(246, 211, 101, 0.1) 0%, rgba(253, 160, 133, 0.1) 100%);
+    border: 1px solid rgba(246, 211, 101, 0.2);
+    color: #744210;
+}
+
+.alert-info {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    border: 1px solid rgba(102, 126, 234, 0.2);
+    color: #2c5282;
+}
+
+/* Login Required Alert */
+.login-required-alert {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: var(--card-shadow);
+    z-index: 1000;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+}
+
+.alert-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    display: none;
+}
+
+        /* Footer */
+        .footer {
+            background: white;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .footer-text {
+            color: #718096;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        /* Animation Classes */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .neuro-card {
+                margin-bottom: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .card-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 2.2rem;
+            }
+            
+            .dashboard-btn,
+            .reports-btn,
+            .signin-btn {
+                padding: 8px 20px;
+                font-size: 0.85rem;
+                margin: 5px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .dashboard-btn,
+            .reports-btn,
+            .signin-btn {
+                padding: 6px 16px;
+                font-size: 0.8rem;
+                margin: 3px;
+            }
+        }
+
+        /* Floating Background Elements */
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            filter: blur(40px);
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--primary-gradient);
+            top: 10%;
+            right: 10%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            background: var(--secondary-gradient);
+            bottom: 20%;
+            left: 10%;
+            animation: float 25s infinite ease-in-out reverse;
+        }
+
+        .shape-3 {
+            width: 150px;
+            height: 150px;
+            background: var(--accent-gradient);
+            top: 50%;
+            right: 20%;
+            animation: float 30s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(180deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Floating Background Shapes -->
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-brain"></i> Neurevo
+            </a>
+            
+            <!-- Navigation Buttons -->
+            <div class="ms-auto d-flex align-items-center">
+                               
+                <!-- Reports Button -->
+                <a href="{% url 'reports' %}" class="reports-btn">
+                    <i class="fas fa-chart-line"></i> View Reports
+                </a>
+                {% if role %}
+                 <a href="{% url 'logout' %}" class="signin-btn">
+                    <i class="fas fa-sign-in-alt"></i> Sign Out
+                </a>
+                {% else %}
+                <a href="{% url 'login_page' %}" class="signin-btn">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container">
+            <h1 class="hero-title animate-on-scroll animate__animated animate__fadeInUp">
+                AI-Powered Behavioral <span class="hero-highlight">Screening</span>
+            </h1>
+            <p class="hero-subtitle animate-on-scroll animate__animated animate__fadeInUp animate__delay-1s">
+                Advanced early detection system for ADHD, Autism, and Dyslexia in children aged 6–12. 
+                Combining AI analysis with behavioral observations for accurate screening.
+            </p>
+        </div>
+    </div>
+
+    <!-- Messages Display -->
+<div class="container">
+    {% if messages %}
+    <div class="messages-container mt-4">
+        {% for message in messages %}
+        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+            {% if message.tags == 'success' %}
+            <i class="fas fa-check-circle me-2"></i>
+            {% elif message.tags == 'error' or message.tags == 'danger' %}
+            <i class="fas fa-exclamation-circle me-2"></i>
+            {% elif message.tags == 'warning' %}
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            {% else %}
+            <i class="fas fa-info-circle me-2"></i>
+            {% endif %}
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+
+    <!-- Cards Section -->
+    <div class="cards-container">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll animate__animated animate__fadeIn">
+                Choose Screening Type
+            </h2>
+            
+            <div class="row g-4">
+                <!-- ADHD Card -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="neuro-card adhd animate-on-scroll animate__animated animate__fadeInUp">
+                        <div class="card-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3 class="card-title">ADHD Screening</h3>
+                        <p class="card-description">
+                            Advanced AI analysis of attention patterns, impulsivity, and hyperactivity 
+                            using real-time webcam behavioral tracking.
+                        </p>
+                        <ul class="card-features">
+                            <li><i class="fas fa-check-circle"></i> Attention span analysis</li>
+                            <li><i class="fas fa-check-circle"></i> Impulsivity monitoring</li>
+                            <li><i class="fas fa-check-circle"></i> Hyperactivity tracking</li>
+                            <li><i class="fas fa-check-circle"></i> Real-time behavioral scoring</li>
+                        </ul>
+                        <a href="{% url 'adhd_test' %}" class="btn card-btn">
+                            <i class="fas fa-play-circle"></i> Start Screening
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Autism Card -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="neuro-card autism animate-on-scroll animate__animated animate__fadeInUp animate__delay-1s">
+                        <div class="card-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3 class="card-title">Autism Screening</h3>
+                        <p class="card-description">
+                            Comprehensive monitoring of gaze patterns, facial expressions, 
+                            and repetitive movements for behavioral pattern recognition.
+                        </p>
+                        <ul class="card-features">
+                            <li><i class="fas fa-check-circle"></i> Gaze pattern analysis</li>
+                            <li><i class="fas fa-check-circle"></i> Facial expression tracking</li>
+                            <li><i class="fas fa-check-circle"></i> Repetitive movement detection</li>
+                            <li><i class="fas fa-check-circle"></i> Social interaction patterns</li>
+                        </ul>
+                        <a href="{% url 'autism-test' %}" class="btn card-btn">
+                            <i class="fas fa-play-circle"></i> Start Screening
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Dyslexia Card -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="neuro-card dyslexia animate-on-scroll animate__animated animate__fadeInUp animate__delay-2s">
+                        <div class="card-icon">
+                            <i class="fas fa-pencil-alt"></i>
+                        </div>
+                        <h3 class="card-title">Dyslexia Screening</h3>
+                        <p class="card-description">
+                            AI-powered analysis of writing patterns, letter reversals, 
+                            spelling inconsistencies, and reading difficulties.
+                        </p>
+                        <ul class="card-features">
+                            <li><i class="fas fa-check-circle"></i> Writing pattern analysis</li>
+                            <li><i class="fas fa-check-circle"></i> Letter reversal detection</li>
+                            <li><i class="fas fa-check-circle"></i> Spelling consistency check</li>
+                            <li><i class="fas fa-check-circle"></i> Reading difficulty assessment</li>
+                        </ul>
+                        <a href="{% url 'dyslexia_test' %}" class="btn card-btn">
+                            <i class="fas fa-play-circle"></i> Start Screening
+                        </a>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="container">
+            <p class="footer-text">
+                <i class="fas fa-shield-alt me-2"></i>
+                All screenings are confidential and comply with privacy regulations. 
+                Results should be interpreted by qualified professionals.
+            </p>
+            <p class="footer-text mt-3">
+                Neurevo AI Screening System © 2025 | Empowering Early Intervention
+            </p>
+        </div>
+    </div>
+
+    <!-- Bootstrap & Custom Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Animate on scroll functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.animate-on-scroll');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            animatedElements.forEach(element => {
+                observer.observe(element);
+            });
+
+            // Add subtle hover effect to cards
+            const cards = document.querySelectorAll('.neuro-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-15px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                    navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+                } else {
+                    navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                    navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.05)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
+    <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); padding: 20px; border-radius: 10px 10px 0 0; text-align: center;">
+        <h1 style="color: white; margin: 0;">⚠️ Neurevo Dyslexia Alert</h1>
+    </div>
+    
+    <div style="background: #f8f9fa; padding: 25px; border-radius: 0 0 10px 10px; border: 1px solid #e0e0e0;">
+        <h2 style="color: #2c3e50; margin-top: 0;">Important Test Result Notification</h2>
+        
+        <p>Dear {{ user_role|title }} <strong>{{ username }}</strong>,</p>
+        
+        <div style="background: #ffe6e6; border-left: 4px solid #e74c3c; padding: 15px; margin: 20px 0; border-radius: 4px;">
+            <h3 style="color: #c0392b; margin-top: 0;">🚨 IMPORTANT: Dyslexia Test Result</h3>
+            <p style="margin-bottom: 5px;"><strong>Child Name:</strong> {{ record.name }}</p>
+            <p style="margin-bottom: 5px;"><strong>Age:</strong> {{ record.age }}</p>
+            <p style="margin-bottom: 5px;"><strong>Irregularity Score:</strong> {{ record.irregularity_score|floatformat:1 }}/10</p>
+            <p style="margin-bottom: 5px;"><strong>Result:</strong> <span style="color: #e74c3c; font-weight: bold;">{{ record.severity }}</span></p>
+            <p style="margin-bottom: 5px;"><strong>Time Taken:</strong> {{ record.time_taken|floatformat:1 }} seconds</p>
+            <p style="margin-bottom: 5px;"><strong>Test Date:</strong> {{ record.date|date:"F j, Y, g:i a" }}</p>
+        </div>
+        
+        <h3 style="color: #2c3e50;">📊 Error Analysis:</h3>
+        <ul>
+            <li>Spelling Errors: {{ record.spelling_errors }}</li>
+            <li>Phonetic Confusions: {{ record.phonetic_confusions }}</li>
+            <li>Letter Reversals: {{ record.letter_reversals }}</li>
+            <li>Word Order Errors: {{ record.word_order_errors }}</li>
+            <li>Spacing Errors: {{ record.spacing_errors }}</li>
+        </ul>
+        
+        <h3 style="color: #2c3e50;">📋 Recommended Actions:</h3>
+        <ol>
+            <li><strong>Educational Psychology Assessment:</strong> Complete formal dyslexia assessment</li>
+            <li><strong>Structured Literacy Intervention:</strong> Consider Orton-Gillingham based programs</li>
+            <li><strong>Multisensory Learning:</strong> Implement visual, auditory, and kinesthetic approaches</li>
+            <li><strong>Assistive Technology:</strong> Explore text-to-speech and speech-to-text tools</li>
+            <li><strong>School Accommodations:</strong> Request extended time and alternative assessments</li>
+        </ol>
+        
+        <div style="background: #e8f4fd; border: 1px solid #b3d7ff; padding: 15px; border-radius: 5px; margin: 20px 0;">
+            <p style="margin: 0;"><strong>Note:</strong> Early intervention significantly improves outcomes for children with dyslexia.</p>
+        </div>
+        
+        <div style="text-align: center; margin: 30px 0;">
+            <a href="{{ dashboard_url }}" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 12px 30px; text-decoration: none; border-radius: 25px; font-weight: bold; display: inline-block;">
+                View Complete Report
+            </a>
+        </div>
+        
+        <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;">
+        
+        <p style="font-size: 0.9em; color: #7f8c8d;">
+            Neurevo AI Screening System © 2025 | Empowering Early Intervention
+        </p>
+    </div>
+</body>
+</html>

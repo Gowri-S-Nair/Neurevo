@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Neurevo | Assessment Reports</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --success-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --warning-gradient: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            --danger-gradient: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            --light-bg: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            --card-shadow-hover: 0 30px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .dashboard-btn {
+            background: var(--warning-gradient);
+            border: none;
+            border-radius: 50px;
+            padding: 10px 28px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(246, 211, 101, 0.3);
+            color: #2d3748;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-right: 15px;
+        }
+
+        .dashboard-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(246, 211, 101, 0.4);
+            color: #2d3748;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--light-bg);
+            font-family: 'Inter', sans-serif;
+            color: #333;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        /* Header Styling */
+        .reports-header {
+            background: white;
+            padding: 40px 0;
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .page-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 2.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            color: #718096;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .user-info-badge {
+            background: var(--success-gradient);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(67, 233, 123, 0.3);
+        }
+
+        /* Stats Cards */
+        .stats-container {
+            margin-bottom: 40px;
+        }
+
+        .stats-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        .stats-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .stats-card.adhd .stats-icon {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            color: #667eea;
+        }
+
+        .stats-card.autism .stats-icon {
+            background: linear-gradient(135deg, rgba(240, 147, 251, 0.1) 0%, rgba(245, 87, 108, 0.1) 100%);
+            color: #f5576c;
+        }
+
+        .stats-card.dyslexia .stats-icon {
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.1) 0%, rgba(0, 242, 254, 0.1) 100%);
+            color: #4facfe;
+        }
+
+        .stats-title {
+            font-size: 0.9rem;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .stats-value {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 2.2rem;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .stats-change {
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .stats-change.positive {
+            color: #38a169;
+        }
+
+        .stats-change.negative {
+            color: #e53e3e;
+        }
+
+        /* Charts Section */
+        .charts-container {
+            margin-bottom: 50px;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .chart-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: #2d3748;
+        }
+
+        .chart-subtitle {
+            color: #718096;
+            font-size: 0.95rem;
+        }
+
+        .chart-canvas-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        /* No Chart Data Message */
+        .no-chart-data {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #a0aec0;
+            width: 100%;
+        }
+
+        .no-chart-data-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.3;
+        }
+
+        .no-chart-data-text {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Reports Tables */
+        .reports-section {
+            margin-bottom: 50px;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.03) 0%, rgba(0, 0, 0, 0.05) 100%);
+            padding: 25px 30px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.5rem;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 5px;
+        }
+
+        .section-subtitle {
+            color: #718096;
+            font-size: 0.95rem;
+        }
+
+        .section-body {
+            padding: 30px;
+        }
+
+        /* Table Styling */
+        .reports-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .reports-table thead th {
+            background: #f8fafc;
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 15px 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .reports-table tbody tr {
+            transition: all 0.2s ease;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .reports-table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .reports-table tbody td {
+            padding: 15px 20px;
+            color: #4a5568;
+            vertical-align: middle;
+        }
+
+        /* Badge Styling */
+        .severity-badge {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .badge-low {
+            background: linear-gradient(135deg, rgba(56, 178, 172, 0.1) 0%, rgba(56, 178, 172, 0.2) 100%);
+            color: #285e61;
+            border: 1px solid rgba(56, 178, 172, 0.2);
+        }
+
+        .badge-moderate {
+            background: linear-gradient(135deg, rgba(246, 211, 101, 0.1) 0%, rgba(246, 211, 101, 0.2) 100%);
+            color: #744210;
+            border: 1px solid rgba(246, 211, 101, 0.2);
+        }
+
+        .badge-high {
+            background: linear-gradient(135deg, rgba(245, 101, 101, 0.1) 0%, rgba(245, 101, 101, 0.2) 100%);
+            color: #742a2a;
+            border: 1px solid rgba(245, 101, 101, 0.2);
+        }
+
+        /* ── Score Bars (ADHD — numeric score based) ── */
+        .score-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .score-fill {
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        /* ADHD bars (kept as-is, numeric) */
+        .score-low {
+            background: linear-gradient(90deg, #48bb78, #38a169);
+            width: 30%;
+        }
+        .score-moderate {
+            background: linear-gradient(90deg, #f6ad55, #ed8936);
+            width: 60%;
+        }
+        .score-high {
+            background: linear-gradient(90deg, #f56565, #e53e3e);
+            width: 90%;
+        }
+
+        /* ── Dyslexia score bars (severity-label based) ── */
+        .score-normal {
+            background: linear-gradient(90deg, #48bb78, #38a169);
+            width: 30%;
+        }
+        .score-mild {
+            background: linear-gradient(90deg, #f6ad55, #ed8936);
+            width: 60%;
+        }
+        .score-moderate-dys {
+            background: linear-gradient(90deg, #f56565, #e53e3e);
+            width: 80%;
+        }
+        .score-high-dys {
+            background: linear-gradient(90deg, #c53030, #9b2c2c);
+            width: 95%;
+        }
+
+        /* No Data Message */
+        .no-data {
+            text-align: center;
+            padding: 50px 30px;
+            color: #a0aec0;
+        }
+
+        .no-data-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .no-data-text {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .no-data-subtext {
+            font-size: 0.95rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .action-btn-view {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(102, 126, 234, 0.2) 100%);
+            color: #667eea;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .action-btn-view:hover {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(102, 126, 234, 0.3) 100%);
+        }
+
+        .action-btn-download {
+            background: linear-gradient(135deg, rgba(56, 178, 172, 0.1) 0%, rgba(56, 178, 172, 0.2) 100%);
+            color: #285e61;
+            border: 1px solid rgba(56, 178, 172, 0.2);
+        }
+
+        .action-btn-download:hover {
+            background: linear-gradient(135deg, rgba(56, 178, 172, 0.2) 0%, rgba(56, 178, 172, 0.3) 100%);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .section-body {
+                padding: 20px;
+            }
+            
+            .reports-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .chart-canvas-container {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            body {
+                padding-top: 100px;
+            }
+            
+            .stats-value {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <div class="reports-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <h1 class="page-title">Assessment Reports Dashboard</h1>
+                    <p class="page-subtitle">
+                        {% if user_role == 'teacher' %}
+                        Viewing all assessment records across all users
+                        {% else %}
+                        Viewing your personal assessment records
+                        {% endif %}
+                    </p>
+                </div>
+                <div>
+                    <a href="{% url 'home' %}" class="dashboard-btn">
+                        <i class="fas fa-tachometer-alt"></i> Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Statistics Cards -->
+        <div class="stats-container">
+            <div class="row g-4">
+                <!-- ADHD Stats -->
+                <div class="col-md-4">
+                    <div class="stats-card adhd">
+                        <div class="stats-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="stats-title">ADHD Assessments</div>
+                        <div class="stats-value">{{ adhd_stats.total }}</div>
+                        <div class="stats-change positive">
+                            <i class="fas fa-chart-line"></i>
+                            Avg Attention: {{ adhd_stats.avg_score|floatformat:1 }}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Autism Stats -->
+                <div class="col-md-4">
+                    <div class="stats-card autism">
+                        <div class="stats-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="stats-title">Autism Screenings</div>
+                        <div class="stats-value">{{ autism_stats.total }}</div>
+                        <div class="stats-change">
+                            <i class="fas fa-chart-pie"></i>
+                            {{ autism_stats.low }} Low • {{ autism_stats.moderate }} Mild • {{ autism_stats.high }} Severe
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Dyslexia Stats -->
+                <div class="col-md-4">
+                    <div class="stats-card dyslexia">
+                        <div class="stats-icon">
+                            <i class="fas fa-pencil-alt"></i>
+                        </div>
+                        <div class="stats-title">Dyslexia Tests</div>
+                        <div class="stats-value">{{ dyslexia_stats.total }}</div>
+                        <div class="stats-change positive">
+                            <i class="fas fa-clock"></i>
+                            Avg Time: {{ dyslexia_stats.avg_time|floatformat:1 }}s
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-container">
+            <div class="row">
+                <!-- Autism Severity Chart -->
+                <div class="col-lg-6">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div>
+                                <div class="chart-title">Autism Severity Distribution</div>
+                                <div class="chart-subtitle">Breakdown by severity levels</div>
+                            </div>
+                        </div>
+                        <div class="chart-canvas-container">
+                            <canvas id="autismChart"></canvas>
+                            {% if autism_stats.total == 0 %}
+                            <div class="no-chart-data">
+                                <div class="no-chart-data-icon">
+                                    <i class="fas fa-eye"></i>
+                                </div>
+                                <div class="no-chart-data-text">No Autism screening data available</div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ADHD Scores Chart -->
+                <div class="col-lg-6">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div>
+                                <div class="chart-title">ADHD Attention Score Trends</div>
+                                <div class="chart-subtitle">Higher score = better attention (lower ADHD risk)</div>
+                            </div>
+                        </div>
+                        <div class="chart-canvas-container">
+                            <canvas id="adhdChart"></canvas>
+                            {% if adhd_stats.total == 0 %}
+                            <div class="no-chart-data">
+                                <div class="no-chart-data-icon">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <div class="no-chart-data-text">No ADHD assessment data available</div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= ADHD REPORTS ================= -->
+        <div class="reports-section">
+            <div class="section-card">
+                <div class="section-header">
+                    <div>
+                        <h3 class="section-title">
+                            <i class="fas fa-brain"></i>
+                            ADHD Assessment Reports
+                        </h3>
+                        <p class="section-subtitle">Attention score: higher = better attention, lower = higher ADHD risk</p>
+                    </div>
+                </div>
+                <div class="section-body">
+                    {% if adhd_records %}
+                    <div class="table-responsive">
+                        <table class="reports-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Age</th>
+                                    <th>Attention Score</th>
+                                    <th>ADHD Risk</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for record in adhd_records %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ record.name }}</strong>
+                                        {% if user_role == 'teacher' %}
+                                        <br><small class="text-muted">By: {{ record.user }}</small>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ record.age }}</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <strong>{{ record.score|floatformat:1 }}</strong>
+                                            <div class="score-bar">
+                                                <!-- High attention score = green, low = red (inverse of ADHD risk) -->
+                                                <div class="score-fill
+                                                    {% if record.score >= 60 %}score-low
+                                                    {% elif record.score >= 30 %}score-moderate
+                                                    {% else %}score-high{% endif %}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="severity-badge
+                                            {% if record.score >= 60 %}badge-low
+                                            {% elif record.score >= 30 %}badge-moderate
+                                            {% else %}badge-high{% endif %}">
+                                            <i class="fas fa-{% if record.score >= 60 %}check-circle{% elif record.score >= 30 %}exclamation-circle{% else %}times-circle{% endif %}"></i>
+                                            {% if record.score >= 60 %}Low
+                                            {% elif record.score >= 30 %}Mild
+                                            {% else %}Severe{% endif %}
+                                        </span>
+                                    </td>
+                                    <td>{{ record.date|date:"M d, Y H:i" }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="no-data">
+                        <div class="no-data-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="no-data-text">No ADHD Records Found</div>
+                        <p class="no-data-subtext">
+                            {% if user_role == 'teacher' %}
+                            No ADHD assessments have been completed yet.
+                            {% else %}
+                            You haven't completed any ADHD assessments yet.
+                            {% endif %}
+                        </p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= AUTISM REPORTS ================= -->
+        <div class="reports-section">
+            <div class="section-card">
+                <div class="section-header">
+                    <div>
+                        <h3 class="section-title">
+                            <i class="fas fa-eye"></i>
+                            Autism Screening Reports
+                        </h3>
+                        <p class="section-subtitle">Behavioral pattern analysis results</p>
+                    </div>
+                </div>
+                <div class="section-body">
+                    {% if autism_records %}
+                    <div class="table-responsive">
+                        <table class="reports-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Age</th>
+                                    <th>Gender</th>
+                                    <th>Behavior Scores</th>
+                                    <th>Severity</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for record in autism_records %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ record.name }}</strong>
+                                        {% if user_role == 'teacher' %}
+                                        <br><small class="text-muted">By: {{ record.user }}</small>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ record.age }}</td>
+                                    <td>{{ record.gender }}</td>
+                                    <td>
+                                        <div class="d-flex gap-2">
+                                            <span class="badge rounded-pill bg-primary">
+                                                A1: {{ record.a1_score }}
+                                            </span>
+                                            <span class="badge rounded-pill bg-info">
+                                                A2: {{ record.a2_score }}
+                                            </span>
+                                            <span class="badge rounded-pill bg-warning">
+                                                A3: {{ record.a3_score }}
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="severity-badge 
+                                            {% if record.severity|lower == 'low' %}badge-low
+                                            {% elif record.severity|lower == 'mild' %}badge-moderate
+                                            {% else %}badge-high{% endif %}">
+                                            <i class="fas fa-{% if record.severity|lower == 'low' %}check-circle{% elif record.severity|lower == 'mild' %}exclamation-circle{% else %}times-circle{% endif %}"></i>
+                                            {{ record.severity }}
+                                        </span>
+                                    </td>
+                                    <td>{{ record.date|date:"M d, Y H:i" }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="no-data">
+                        <div class="no-data-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="no-data-text">No Autism Records Found</div>
+                        <p class="no-data-subtext">
+                            {% if user_role == 'teacher' %}
+                            No autism screenings have been completed yet.
+                            {% else %}
+                            You haven't completed any autism screenings yet.
+                            {% endif %}
+                        </p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= DYSLEXIA REPORTS ================= -->
+        <div class="reports-section">
+            <div class="section-card">
+                <div class="section-header">
+                    <div>
+                        <h3 class="section-title">
+                            <i class="fas fa-pencil-alt"></i>
+                            Dyslexia Test Reports
+                        </h3>
+                        <p class="section-subtitle">Writing and reading pattern analysis</p>
+                    </div>
+                </div>
+                <div class="section-body">
+                    {% if dyslexia_records %}
+                    <div class="table-responsive">
+                        <table class="reports-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Age</th>
+                                    <th>Irregularity Score</th>
+                                    <th>Time Taken</th>
+                                    <th>Severity</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for record in dyslexia_records %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ record.name }}</strong>
+                                        {% if user_role == 'teacher' %}
+                                        <br><small class="text-muted">By: {{ record.user }}</small>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ record.age }}</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <strong>{{ record.irregularity_score|floatformat:1 }}</strong>
+                                            <div class="score-bar">
+                                                <!-- Dyslexia bar: driven by severity label, not raw number -->
+                                                <div class="score-fill
+                                                    {% if record.severity|lower == 'normal' %}score-normal
+                                                    {% elif record.severity|lower == 'mild' %}score-mild
+                                                    {% elif record.severity|lower == 'moderate' %}score-moderate-dys
+                                                    {% else %}score-high-dys{% endif %}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge {% if record.time_taken < 60 %}bg-success{% elif record.time_taken < 120 %}bg-warning{% else %}bg-danger{% endif %}">
+                                            {{ record.time_taken|floatformat:1 }}s
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="severity-badge
+                                            {% if record.severity|lower == 'normal' or record.severity|lower == 'low' %}badge-low
+                                            {% elif record.severity|lower == 'mild' %}badge-moderate
+                                            {% elif record.severity|lower == 'moderate' %}badge-moderate
+                                            {% else %}badge-high{% endif %}">
+                                            <i class="fas fa-
+                                                {% if record.severity|lower == 'normal' or record.severity|lower == 'low' %}check-circle
+                                                {% elif record.severity|lower == 'mild' or record.severity|lower == 'moderate' %}exclamation-circle
+                                                {% else %}times-circle{% endif %}"></i>
+                                            {{ record.severity }}
+                                        </span>
+                                    </td>
+                                    <td>{{ record.date|date:"M d, Y H:i" }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="no-data">
+                        <div class="no-data-icon">
+                            <i class="fas fa-pencil-alt"></i>
+                        </div>
+                        <div class="no-data-text">No Dyslexia Records Found</div>
+                        <p class="no-data-subtext">
+                            {% if user_role == 'teacher' %}
+                            No dyslexia tests have been completed yet.
+                            {% else %}
+                            You haven't completed any dyslexia tests yet.
+                            {% endif %}
+                        </p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // ── Autism Severity Chart (Doughnut) ────────────────────────────
+            const autismCtx = document.getElementById('autismChart');
+            {% if autism_stats.total > 0 %}
+            new Chart(autismCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Low', 'Mild', 'Severe'],
+                    datasets: [{
+                        data: [
+                            {{ autism_stats.low }},
+                            {{ autism_stats.moderate }},
+                            {{ autism_stats.high }}
+                        ],
+                        backgroundColor: [
+                            'rgba(56, 178, 172, 0.8)',
+                            'rgba(246, 211, 101, 0.8)',
+                            'rgba(245, 101, 101, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgb(56, 178, 172)',
+                            'rgb(246, 211, 101)',
+                            'rgb(245, 101, 101)'
+                        ],
+                        borderWidth: 2,
+                        hoverOffset: 15
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                usePointStyle: true,
+                                font: { size: 12 }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const total = {{ autism_stats.total }};
+                                    const value = context.raw || 0;
+                                    const pct = total > 0 ? Math.round((value / total) * 100) : 0;
+                                    return `${context.label}: ${value} (${pct}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            {% endif %}
+
+            // ── ADHD Attention Score Chart (Line) ────────────────────────────
+            const adhdCtx = document.getElementById('adhdChart');
+            {% if adhd_stats.total > 0 %}
+            const adhdDates  = [];
+            const adhdScores = [];
+            const adhdNames  = [];
+            const adhdAges   = [];
+
+            {% for record in adhd_records|slice:"10" %}
+            adhdDates.push('{{ record.date|date:"M d" }}');
+            adhdScores.push({{ record.score }});
+            adhdNames.push('{{ record.name|escapejs }}');
+            adhdAges.push({{ record.age }});
+            {% endfor %}
+
+            new Chart(adhdCtx, {
+                type: 'line',
+                data: {
+                    labels: adhdDates,
+                    datasets: [{
+                        label: 'Attention Score',
+                        data: adhdScores,
+                        borderColor: 'rgb(102, 126, 234)',
+                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.3,
+                        pointBackgroundColor: adhdScores.map(s =>
+                            s >= 60 ? 'rgb(56,178,172)' :
+                            s >= 30 ? 'rgb(246,211,101)' :
+                                      'rgb(245,101,101)'
+                        ),
+                        pointRadius: 6,
+                        pointHoverRadius: 10,
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { intersect: false, mode: 'index' },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            min: 0,
+                            grid: { color: 'rgba(0,0,0,0.05)', drawBorder: false },
+                            ticks: {
+                                callback: v => v.toFixed(0),
+                                font: { size: 11 }
+                            },
+                            title: {
+                                display: true,
+                                text: 'Attention Score (higher = lower ADHD risk)',
+                                font: { size: 11, weight: 'bold' },
+                                color: '#4a5568'
+                            }
+                        },
+                        x: {
+                            grid: { color: 'rgba(0,0,0,0.05)', drawBorder: false },
+                            ticks: { maxRotation: 45, font: { size: 11 } },
+                            title: {
+                                display: true,
+                                text: 'Date',
+                                font: { size: 12, weight: 'bold' },
+                                color: '#4a5568'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(255,255,255,0.95)',
+                            titleColor: '#2d3748',
+                            bodyColor: '#4a5568',
+                            borderColor: '#e2e8f0',
+                            borderWidth: 1,
+                            padding: 12,
+                            boxPadding: 6,
+                            usePointStyle: true,
+                            callbacks: {
+                                title: ctx => `Date: ${ctx[0].label}`,
+                                label: function(ctx) {
+                                    const i = ctx.dataIndex;
+                                    const s = ctx.parsed.y;
+                                    const risk = s >= 60 ? 'Low' : s >= 30 ? 'Mild' : 'Severe';
+                                    return [
+                                        `Name: ${adhdNames[i] || 'N/A'}`,
+                                        `Age: ${adhdAges[i] || 'N/A'}`,
+                                        `Attention Score: ${s.toFixed(1)}`,
+                                        `ADHD Risk: ${risk}`
+                                    ];
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            {% endif %}
+        });
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
